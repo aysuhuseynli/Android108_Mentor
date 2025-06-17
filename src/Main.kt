@@ -1,112 +1,116 @@
-import kotlin.random.Random
-
-fun main() {
-//    task35()
-//    task36()
-//    task37()
-//    task38()
-//    task39()
-//    task40()
-    task42()
+fun main(){
+//    task44()
+//    task45()
+//    task46()
+//    task47()
+//    task48()
+//    task49()
+//    task50()
+    task51()
 }
 
-fun task35(){
-    var number = 546
-    val length = number.toString().length
-    var mul = 1
-    for (i in 1..length){
-        val digit = number % 10
-        mul*=digit
-        number/=10
-    }
-
-    println(mul)
-}
-
-fun task36(){
-    val number = 5
-    val pow = 1
-    var result = 1
-    for (i in 1..pow){
-        result*=number
-    }
-    println(result)
-}
-
-fun task37(){
-    val randomNum= Random.nextInt(1,101)
-    var guess: Int
-    do {
-        guess = readln().toInt()
-        if (guess==randomNum){
-            println("Tebrikler! dogru cavab $guess")
-        }else if (guess>randomNum){
-            println("Ededi azalt")
-        }else{
-            println("Ededi artir")
+fun task44(){
+    for (i in 1..100){
+        if(i%3==0 && i%5==0){
+            continue
         }
-    }while (guess!=randomNum)
-}
-
-fun task38(){
-    var sum = 0
-    var random: Int
-    while (sum<=50){
-        random = Random.nextInt(1,11)
-        print("$random ")
-        sum+=random
-    }
-    println("Sum: $sum")
-}
-
-fun task39(){
-    val number = 8
-    var i = 1
-    var sum = 0
-    while (i<=number){
-        val square = i*i
-        sum += square
-        println(square)
-        i++
-    }
-    println("Sum: $sum")
-}
-
-fun task40(){
-    val number = 258
-    var check = true
-    for (i in number.toString()){
-        if (i.digitToInt()%2!=0){
-            check = false
-        }
-    }
-
-    if (check){
-        println("$number butun ededleri cutdur")
-    }else{
-        println("$number butun edeleri cut deyil")
+        print("$i ")
     }
 }
 
-fun task42(){
-    val num1 = readln().toInt() //18
-    val num2 = readln().toInt() //12
-    val loop = if(num1 > num2) num2 else num1
+fun task45(){
+    while (true){
+        val password = readln()
 
-    for (i in loop downTo 1){
-        if(num1%i==0 && num2%i == 0){
-            println(i)
+        if (password.length<8) {
+            println("Wrong password!")
             break
         }
+        println(password)
     }
 }
 
+fun task46(){
+    val matrix = arrayOf(
+        arrayOf(1,2,3),
+        arrayOf(4,5,6),
+        arrayOf(7,5,8)
+    )
 
+    val number = readln().toInt()
 
+    outer@for (i in matrix.indices){
+        for (j in matrix[i].indices){
+            if (number==matrix[i][j]){
+                println("$number ${i+1} arrayin ${j+1} indexinde.")
+                break@outer
+            }
+        }
+    }
+}
 
+fun task47(){
+    while (true){
+        val number = readln().toInt()
+        if (number==0){
+            println("Dovr dayandi!")
+            break
+        } else if (number<0){
+            println("Menfi eded!")
+            continue
+        }
+        println("Number: $number")
+    }
+}
 
+fun task48(){
+    val matrix = arrayOf(
+        arrayOf(1,2,3),
+        arrayOf(4,5,6),
+        arrayOf(7,5,8)
+    )
 
+    for (i in matrix.indices){
+        println(matrix[i][i])
+    }
+}
 
+fun task49(){
+    val list = arrayOf(1, 2, 3, 2, 4, 5, 4, 7)
+    val newList = mutableListOf<Int>()
 
+    for (i in list){
+        if (!newList.contains(i)){
+            newList.add(i)
+        }
+    }
+    println(newList)
+}
 
+fun task50(){
+    var count = 0
+    var sum = 0
+    for (i in 1..5){
+        val number = readln().toInt()
+        if (number<0){
+            continue
+        } else{
+            count+=1
+        }
+        sum+=number
+    }
+    val average = sum/count
+    println(average)
+}
 
+fun task51(){
+    for (i in 1.. 10){
+        for (j in 1..10){
+            if (i == 5 || j == 5){
+                continue
+            }
+            println("$i*$j = ${i*j}")
+        }
+        println()
+    }
+}
