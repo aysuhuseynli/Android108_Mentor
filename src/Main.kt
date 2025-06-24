@@ -1,116 +1,81 @@
-fun main(){
-//    task44()
-//    task45()
-//    task46()
-//    task47()
-//    task48()
-//    task49()
-//    task50()
-    task51()
+fun main() {
+//    task55()
+//    task56()
+    task58()
 }
 
-fun task44(){
-    for (i in 1..100){
-        if(i%3==0 && i%5==0){
-            continue
+fun task55() {
+    val nameList = mutableListOf("aysu", "aygun", "nihat", "nicat", "aysu", "nihat", "nihat")
+    val counts = mutableMapOf<String, Int>()
+
+    for (name in nameList) {
+        if (counts.containsKey(name)) {
+            counts[name] = counts[name]!! + 1
+        } else {
+            counts[name] = 1
         }
-        print("$i ")
+    }
+
+    for ((name, count) in counts) {
+        println("$name - $count")
     }
 }
 
-fun task45(){
-    while (true){
-        val password = readln()
+fun task56() {
+    val numberList = mutableListOf(1, 3, 2, 2, 6, 4, 3, 6, 7, 9, 8)
+    val uniqueNumbers = mutableListOf<Int>()
 
-        if (password.length<8) {
-            println("Wrong password!")
-            break
+    for (number in numberList) {
+        if (!uniqueNumbers.contains(number)) {
+            uniqueNumbers.add(number)
         }
-        println(password)
     }
-}
 
-fun task46(){
-    val matrix = arrayOf(
-        arrayOf(1,2,3),
-        arrayOf(4,5,6),
-        arrayOf(7,5,8)
-    )
+    println(uniqueNumbers)
 
-    val number = readln().toInt()
-
-    outer@for (i in matrix.indices){
-        for (j in matrix[i].indices){
-            if (number==matrix[i][j]){
-                println("$number ${i+1} arrayin ${j+1} indexinde.")
-                break@outer
+    for (i in 0..<uniqueNumbers.size) {
+        for (j in 0..<uniqueNumbers.size - i - 1) {
+            if (uniqueNumbers[j] > uniqueNumbers[j + 1]) {
+                val temp = uniqueNumbers[j]
+                uniqueNumbers[j] = uniqueNumbers[j + 1]
+                uniqueNumbers[j + 1] = temp
             }
         }
     }
+
+    println(uniqueNumbers)
 }
 
-fun task47(){
-    while (true){
-        val number = readln().toInt()
-        if (number==0){
-            println("Dovr dayandi!")
-            break
-        } else if (number<0){
-            println("Menfi eded!")
-            continue
-        }
-        println("Number: $number")
-    }
-}
-
-fun task48(){
-    val matrix = arrayOf(
-        arrayOf(1,2,3),
-        arrayOf(4,5,6),
-        arrayOf(7,5,8)
+fun task58() {
+    val students = mutableMapOf(
+        "alisan" to mapOf("Riyaziyyat" to 80, "Fizika" to 90),
+        "aysu" to mapOf("Riyaziyyat" to 90, "Fizika" to 88),
+        "aynur" to mapOf("Riyaziyyat" to 70, "Fizika" to 85)
     )
 
-    for (i in matrix.indices){
-        println(matrix[i][i])
-    }
-}
-
-fun task49(){
-    val list = arrayOf(1, 2, 3, 2, 4, 5, 4, 7)
-    val newList = mutableListOf<Int>()
-
-    for (i in list){
-        if (!newList.contains(i)){
-            newList.add(i)
+    var highestScore = 0
+    var highestScorer = ""
+    for ((student, lessons) in students) {
+        var totalScore = 0
+        for ((lesson, score) in lessons) {
+            totalScore += score
+        }
+        if (totalScore > highestScore) {
+            highestScore = totalScore
+            highestScorer = student
         }
     }
-    println(newList)
-}
 
-fun task50(){
-    var count = 0
-    var sum = 0
-    for (i in 1..5){
-        val number = readln().toInt()
-        if (number<0){
-            continue
-        } else{
-            count+=1
-        }
-        sum+=number
-    }
-    val average = sum/count
-    println(average)
-}
+    println("Highest scorer is $highestScorer - score is $highestScore")
 
-fun task51(){
-    for (i in 1.. 10){
-        for (j in 1..10){
-            if (i == 5 || j == 5){
-                continue
+    val highestScoreLesson = mutableMapOf<String, Int>()
+
+    for ((student, lessons) in students){
+        for ((lesson, score) in lessons){
+            if (!highestScoreLesson.containsKey(lesson) || highestScoreLesson[lesson]!! < score){
+                highestScoreLesson[lesson] = score
             }
-            println("$i*$j = ${i*j}")
         }
-        println()
     }
+    println(highestScoreLesson)
 }
