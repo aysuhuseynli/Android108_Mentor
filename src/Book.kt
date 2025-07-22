@@ -1,5 +1,0 @@
-class Book {
-    fun display(){
-
-    }
-}
